@@ -368,6 +368,19 @@
   <script>
     (function () {
       var btn = document.getElementById("cookie-btn");
+      var lines = [
+        "Yay! You got a cookie 🍪",
+        "Watch out, a cookie monster!",
+        "Another one for the jar.",
+        "The lab runs on these.",
+        "Save some for the sea.",
+        "The robots will hear about this.",
+        "Crunch.",
+        "That’s two. The coral is not jealous.",
+        "You cannot eat the CHARM.",
+        "Magnetic Island thanks you."
+      ];
+      var last = -1;
       function hasCookie() {
         return document.cookie.split(";").some(function (c) {
           return c.trim().indexOf("sr_cookie=1") === 0;
@@ -377,21 +390,37 @@
         var secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = "sr_cookie=1; Max-Age=31536000; Path=/; SameSite=Lax" + secure;
       }
-      if (hasCookie()) {
-        btn.dataset.taken = "1";
-        btn.textContent = "Yay! You got a cookie 🍪";
-        return;
-      }
-      btn.addEventListener("click", function () {
-        if (btn.dataset.taken) return;
-        btn.dataset.taken = "1";
-        setCookie();
+      function nom(text) {
         btn.textContent = "nom nom nom 🍪";
+        btn.classList.remove("nomming");
+        void btn.offsetWidth;
         btn.classList.add("nomming");
         setTimeout(function () {
           btn.classList.remove("nomming");
-          btn.textContent = "Yay! You got a cookie 🍪";
+          btn.textContent = text;
         }, 1300);
+      }
+      function randomLine() {
+        var i;
+        do {
+          i = Math.floor(Math.random() * lines.length);
+        } while (lines.length > 1 && i === last);
+        last = i;
+        return lines[i];
+      }
+      if (hasCookie()) {
+        btn.dataset.taken = "1";
+        btn.textContent = "Yay! You got a cookie 🍪";
+      }
+      btn.addEventListener("click", function () {
+        if (btn.classList.contains("nomming")) return;
+        if (!btn.dataset.taken) {
+          btn.dataset.taken = "1";
+          setCookie();
+          nom("Yay! You got a cookie 🍪");
+          return;
+        }
+        nom(randomLine());
       });
     })();
   </script>
