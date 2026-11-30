@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stephen Rodan</title>
+  <meta name="description" content="Stephen Rodan. Engineer, inventor, artist. Coral robots, hardware, jewellery, sculpture, music.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe6; --ink: #1c1914; --mute: #6a645a; --line: #d8d0c4;
+      --film: #0c0b0a; --pad: clamp(1.2rem, 4vw, 3rem);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: Outfit, system-ui, sans-serif;
+      background: var(--bg); color: var(--ink); text-wrap: pretty;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .bar {
+      position: fixed; inset: 0 0 auto; z-index: 4;
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: .85rem var(--pad);
+      color: #f4efe6;
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+      background: rgba(12, 11, 10, .55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(244, 239, 230, .16);
+      box-shadow: 0 8px 24px rgba(12, 11, 10, .18);
+    }
+    .bar a { text-decoration: none; }
+    .bar nav { display: flex; gap: 1.2rem; }
+    .hero {
+      min-height: 100vh; display: grid; align-items: end; position: relative;
+      background: #111 40% 30%/cover no-repeat;
+      background-image: url("media/hero-you-charm.jpg");
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(12,11,10,.75));
+    }
+    .hero-copy {
+      position: relative; z-index: 1;
+      padding: var(--pad) var(--pad) 3.4rem; color: #f4efe6; max-width: 38rem;
+    }
+    h1 {
+      font-family: Fraunces, serif; font-weight: 300;
+      font-size: clamp(2.3rem, 6vw, 4.4rem); line-height: 1.02; margin: 0 0 .55rem;
+    }
+    .hero-copy p { margin: 0; font-weight: 300; opacity: .92; }
+    .cookie-btn {
+      position: relative; z-index: 1;
+      margin-top: 1rem;
+      font: inherit; font-size: .95rem;
+      padding: .55rem 1rem;
+      border: 1px solid #f4efe6; background: transparent; color: #f4efe6;
+      cursor: pointer;
+    }
+    .cookie-btn:hover { background: rgba(244,239,230,.12); }
+    .cookie-btn.nomming {
+      animation: nom 0.4s ease-in-out 3;
+      pointer-events: none;
+    }
+    @keyframes nom {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.12) rotate(-7deg); }
+      60% { transform: scale(0.88) rotate(7deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cookie-btn.nomming { animation: none; }
+    }
+    .index { padding: calc(var(--pad)*1.3) var(--pad); width: 100%; }
+    .kicker {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--mute); margin: 0 0 1.2rem;
+    }
+    .note { color: var(--mute); font-size: .9rem; max-width: 42rem; margin: 0 0 1.6rem; }
+    .work {
+      display: grid;
+      grid-template-columns: 5.6rem minmax(0, 1fr) minmax(10rem, 28vw);
+      gap: 1rem 1.4rem; align-items: center;
+      padding: 1.1rem 0; border-top: 1px solid var(--line); text-decoration: none;
+    }
+    .work:last-of-type { border-bottom: 1px solid var(--line); }
+    .year { color: var(--mute); font-variant-numeric: tabular-nums; }
+    .work h2 {
+      font-family: Fraunces, serif; font-weight: 300;
+      font-size: clamp(1.3rem, 2.3vw, 1.8rem); margin: 0 0 .2rem;
+    }
+    .work p { margin: 0; color: var(--mute); font-size: .92rem; line-height: 1.45; }
+    .thumb {
+      height: 9rem; width: 100%; justify-self: stretch;
+      overflow: hidden;
+      border-radius: 40% 12% 28% 18% / 30% 22% 40% 18%;
+    }
+    .work:nth-child(odd) .thumb { border-radius: 12% 42% 16% 32% / 22% 30% 18% 40%; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .ph {
+      height: 100%; min-height: 5.5rem;
+      background: #2a2723; color: #9a9388;
+      display: grid; place-items: center;
+      font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .film {
+      background: var(--film); color: #ece6dc;
+      display: grid; grid-template-columns: 1.15fr .85fr; min-height: 62vh;
+    }
+    .film img { width: 100%; height: 100%; object-fit: cover; min-height: 62vh; }
+    .film aside { padding: var(--pad); display: flex; flex-direction: column; justify-content: end; }
+    .film h2 { font-family: Fraunces, serif; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.5rem); margin: .3rem 0; }
+    .about {
+      display: grid; grid-template-columns: .65fr 1.35fr; gap: 2rem;
+      padding: calc(var(--pad)*1.4) var(--pad); max-width: 76rem; margin: 0 auto;
+    }
+    .about img {
+      width: 100%; max-width: 15rem;
+      border-radius: 46% 18% 32% 22% / 28% 36% 20% 40%;
+    }
+    .about h2 { font-family: Fraunces, serif; font-weight: 300; font-size: 2rem; margin: 0 0 1rem; }
+    .about p { color: var(--mute); line-height: 1.55; margin: 0 0 .9rem; }
+    footer {
+      padding: var(--pad); border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+    }
+    footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
+    .contact {
+      padding: calc(var(--pad)*1.2) var(--pad) var(--pad);
+      max-width: 36rem; margin: 0 auto;
+    }
+    .contact h2 { font-family: Fraunces, serif; font-weight: 300; font-size: 2rem; margin: 0 0 1rem; }
+    .contact label { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 .35rem; }
+    .contact input, .contact textarea {
+      width: 100%; margin: 0 0 1rem; padding: .7rem .8rem;
+      border: 1px solid var(--line); background: transparent; color: var(--ink);
+      font: inherit; border-radius: 2px;
+    }
+    .contact textarea { min-height: 8rem; resize: vertical; }
+    .contact button {
+      font: inherit; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem;
+      padding: .7rem 1.2rem; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer;
+    }
+    .hp { position: absolute; left: -9999px; }
+    .status { color: var(--mute); font-size: .9rem; min-height: 1.2rem; }
+    @media (max-width: 800px) {
+      .work, .film, .about { grid-template-columns: 1fr; }
+      .thumb { max-width: none; height: 11rem; justify-self: stretch; }
+      .film img { min-height: 40vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a href="#top">Stephen Rodan</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <h1>Engineer. Inventor. Artist.</h1>
+      <p>I farm coral with robots on Magnetic Island. I have sent hardware into the sea, onto land, and into space. I like to make jewellery, sculpture, music, and software. Welcome to my site! Want a cookie?</p>
+      <!-- Cookie: default none. Take cookie is opt-in first-party only (sr_cookie=1). No analytics until he asks. -->
+      <button type="button" class="cookie-btn" id="cookie-btn">Take cookie 🍪</button>
+    </div>
+  </section>
+
+  <section class="index" id="work">
+    <p class="kicker">Projects</p>
+    <p class="note">A short list of robotics, biology, electricity, and manufacturing, across the years.</p>
+
+    <article class="work">
+      <span class="year">2012–16</span>
+      <div>
+        <h2>MIT</h2>
+        <p>Mechanical engineering, nuclear physics, and music.</p>
+      </div>
+      <div class="thumb"><img src="media/MIT-Killian-Court.jpg" alt="MIT Killian Court"></div>
+    </article>
+    <article class="work">
+      <span class="year">2013–16</span>
+      <div>
+        <h2>MIT Media Lab</h2>
+        <p>Build in Progress: a public record of a design while it is still changing, mistakes included.</p>
+      </div>
+      <div class="thumb"><img src="media/MIT-Media-Lab.jpg" alt="MIT Media Lab"></div>
+    </article>
+    <article class="work">
+      <span class="year">2015</span>
+      <div>
+        <h2>LetterBug</h2>
+        <p>MIT 2.009 Green Team, first place. A device to teach visually impaired and blind people to read braille.</p>
+      </div>
+      <div class="thumb"><img src="media/LetterBug-hands.jpg" alt="LetterBug"></div>
+    </article>
+    <article class="work">
+      <span class="year">2016</span>
+      <div>
+        <h2>MIT Sea Grant</h2>
+        <p>Set up an international relationship between MIT and the Australian Institute of Marine Science.</p>
+      </div>
+      <div class="thumb"><img src="media/mit-sea-grant-aims.jpg" alt="AIMS tanks, MIT Sea Grant"></div>
+    </article>
+    <article class="work">
+      <span class="year">2016–18</span>
+      <div>
+        <h2>NASA JPL</h2>
+        <p>Sentinel-6. Ocean-altimetry hardware for a satellite that measures the height of the sea, built at the lab in Pasadena.</p>
+      </div>
+      <div class="thumb"><img src="media/Sentinel-6-render.jpg" alt="Sentinel-6 render"></div>
+    </article>
+    <article class="work">
+      <span class="year">2019</span>
+      <div>
+        <h2>Bloom</h2>
+        <p>Art With Me. Two giant hands in coconut concrete and steel. A call to action: what can we do with our two hands that might help the ocean. That question is how Beyond Coral Foundation started.</p>
+      </div>
+      <div class="thumb"><img src="media/Bloom%20Sculpture.jpg" alt="Bloom"></div>
+    </article>
+    <article class="work">
+      <span class="year">2018</span>
+      <div>
+        <h2>747 Big Imagination</h2>
+        <p>A Boeing 747 brought to the playa as sculpture: stairs, cabin, night, people on the wing of a machine that used to fly. Big Imagination, Burning Man.</p>
+      </div>
+      <div class="thumb"><img src="media/747-big-imagination.png" alt="747 Big Imagination"></div>
+    </article>
+    <article class="work">
+      <span class="year">2019</span>
+      <div>
+        <h2>Wing Portal</h2>
+        <p>Burning Man 2019. Built in remembrance of the Malibu fires of 2018, and for the 100th anniversary of Stravinsky’s Firebird.</p>
+      </div>
+      <div class="thumb"><img src="media/Wing-Portal-night.jpg" alt="Wing Portal at night"></div>
+    </article>
+    <article class="work">
+      <span class="year">2019</span>
+      <div>
+        <h2>National Geographic OpenExplorer</h2>
+        <p>Cave exploration in Mexico with a senior professional cave-diving team, archaeological discovery included. National Geographic OpenExplorer.</p>
+      </div>
+      <div class="thumb"><img src="media/Sofar-Trident-OpenROV.png" alt="Sofar Trident OpenROV"></div>
+    </article>
+    <article class="work">
+      <span class="year">2021</span>
+      <div>
+        <h2>CHARM</h2>
+        <p>Coral Husbandry Automated Raceway Machine. West Point prototype, 2021.</p>
+      </div>
+      <div class="thumb"><img src="media/CHARM-West-Point-2021.jpg" alt="CHARM coral farming robot"></div>
+    </article>
+    <article class="work">
+      <span class="year">2022</span>
+      <div>
+        <h2>Byron Baes</h2>
+        <p>The mermaid sculpture appeared in Netflix Byron Baes, season 1 episode 5 (9 March 2022). This still is the sculpture, not a frame from the show.</p>
+      </div>
+      <div class="thumb"><img src="media/DSC01245.jpg" alt="Mermaid sculpture"></div>
+    </article>
+    <article class="work">
+      <span class="year">2023</span>
+      <div>
+        <h2>Magnetic Island Energy Advisor</h2>
+        <p>Contracted Energy Advisor, with the Australian government, to help the island get solar and battery toward a fully renewable supply.</p>
+      </div>
+      <div class="thumb"><img src="media/MI-energy-advisor.jpg" alt="Magnetic Island"></div>
+    </article>
+    <article class="work">
+      <span class="year">2023–25</span>
+      <div>
+        <h2>PlayAlchemist pyramid</h2>
+        <p>Grand Pyramid at Black Rock City, 2023 through 2025. Building pyramids. Alchemizing a better place to gather.</p>
+      </div>
+      <div class="thumb"><img src="media/PlayAlchemist-pyramid-2025.jpg" alt="PlayAlchemist pyramid"></div>
+    </article>
+    <article class="work">
+      <span class="year">—</span>
+      <div>
+        <h2>Beyond Coral Foundation</h2>
+        <p>A nonprofit for living reefs. The gripper in the still is CHARM’s hand, putting coral where it belongs.</p>
+      </div>
+      <div class="thumb"><img src="media/beyond-coral-gripper.jpg" alt="CHARM gripper with coral"></div>
+    </article>
+    <article class="work">
+      <span class="year">2026</span>
+      <div>
+        <h2>Hermes Art Car</h2>
+        <p>A mutant vehicle for Burning Man 2026. Sculpture that drives.</p>
+      </div>
+      <div class="thumb"><img src="media/Hermes-Art-Car-2026.jpg" alt="Hermes Art Car 2026"></div>
+    </article>
+  </section>
+
+  <section class="film" id="night">
+    <img src="media/Art%20With%20Me%20BLOOM%20at%20night.jpg" alt="Bloom at night">
+    <aside>
+      <p class="kicker" style="color:#9a9388">Night chapter</p>
+      <h2>Bloom</h2>
+      <p>Two hands. Coconut concrete, steel, light. What can we do for the ocean.</p>
+    </aside>
+  </section>
+
+  <section class="about" id="about">
+    <img src="media/about-keys-roland-crop.jpg" alt="Stephen Rodan at the keys">
+    <div>
+      <h2>About</h2>
+      <p>I am Stephen Rodan. Engineer, inventor, and artist. I have built hardware at MIT and NASA JPL, coral-farming robots, agricultural robotics, bioelectric treatments, AI workflows, virtual reality worlds, and large sculpture. I have worked on living reefs and taught kids around the world.</p>
+      <p>I live on Magnetic Island, on the Great Barrier Reef. The rest of the life is music, dance, and people. Same person as the machines.</p>
+      <p><a href="Stephen-Rodan-CV.pdf">CV</a></p>
+      <p>
+        <a href="https://www.instagram.com/stephen.rodan/">Instagram</a>
+        · <a href="https://www.linkedin.com/in/stephen-rodan/">LinkedIn</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="kicker">Contact</p>
+    <h2>Follow me. Write to me.</h2>
+    <p class="note">
+      <a href="https://www.instagram.com/stephen.rodan/">Instagram</a>
+      · <a href="https://www.linkedin.com/in/stephen-rodan/">LinkedIn</a>
+    </p>
+  </section>
+
+  <footer>
+    <span>stephenrodan.com</span>
+    <span>
+      <a href="https://www.instagram.com/stephen.rodan/">Instagram</a>
+      · <a href="https://www.linkedin.com/in/stephen-rodan/">LinkedIn</a>
+    </span>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("cookie-btn");
+      function hasCookie() {
+        return document.cookie.split(";").some(function (c) {
+          return c.trim().indexOf("sr_cookie=1") === 0;
+        });
+      }
+      function setCookie() {
+        var secure = location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = "sr_cookie=1; Max-Age=31536000; Path=/; SameSite=Lax" + secure;
+      }
+      if (hasCookie()) {
+        btn.dataset.taken = "1";
+        btn.textContent = "Yay! You got a cookie 🍪";
+        return;
+      }
+      btn.addEventListener("click", function () {
+        if (btn.dataset.taken) return;
+        btn.dataset.taken = "1";
+        setCookie();
+        btn.textContent = "nom nom nom 🍪";
+        btn.classList.add("nomming");
+        setTimeout(function () {
+          btn.classList.remove("nomming");
+          btn.textContent = "Yay! You got a cookie 🍪";
+        }, 1300);
+      });
+    })();
+  </script>
+</body>
+</html>
