@@ -485,7 +485,8 @@
         last = i;
         return lines[i];
       }
-      typeText(title, "Hello,");
+      title.textContent = "";
+      setTimeout(function () { typeText(title, "Hello,"); }, 900);
       window.addEventListener("resize", fitTitle);
       if (hasCookie()) {
         btn.dataset.taken = "1";
