@@ -55,6 +55,11 @@
       font-family: Fraunces, serif; font-weight: 300;
       font-size: clamp(2.2rem, 1.1rem + 4.6vw, 4.8rem); line-height: 1.02; margin: 0 0 .55rem;
     }
+    .hero-title {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-weight: 400;
+      letter-spacing: .04em;
+    }
     .hero-copy p { margin: 0; font-weight: 300; opacity: .92; font-size: clamp(1rem, 0.75rem + 0.85vw, 1.35rem); }
     .cookie-btn {
       position: relative; z-index: 1;
@@ -184,7 +189,7 @@
 
   <section class="hero" id="top">
     <div class="hero-copy">
-      <h1>Hello.</h1>
+      <h1 class="hero-title" id="hero-title">Hello,</h1>
       <p>I'm Stephen Rodan. I build robots on Magnetic Island, including ones that farm coral. I have sent hardware into the sea, onto land, and into space! I like to make gardens, sculpture, music, and cookies. Welcome to my website. Want a cookie?</p>
       <!-- Cookie: default none. Take cookie is opt-in first-party only (sr_cookie=1). No analytics until he asks. -->
       <button type="button" class="cookie-btn" id="cookie-btn">Take cookie 🍪</button>
@@ -367,6 +372,9 @@
   <script>
     (function () {
       var btn = document.getElementById("cookie-btn");
+      var title = document.getElementById("hero-title");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var greeted = false;
       var lines = [
         "Yay! You got a cookie 🍪",
         "Watch out, a cookie monster!",
@@ -382,6 +390,59 @@
         "Magnetic Island thanks you."
       ];
       var last = -1;
+      var say = {
+        en: ["Nice to meet you.", "Where we begin?"],
+        es: ["Encantado de conocerte.", "¿Por dónde empezamos?"],
+        fr: ["Enchanté.", "Par où commencer ?"],
+        de: ["Schön, dich kennenzulernen.", "Wo fangen wir an?"],
+        pt: ["Prazer em conhecer.", "Por onde começamos?"],
+        it: ["Piacere di conoscerti.", "Da dove cominciamo?"],
+        nl: ["Leuk je te ontmoeten.", "Waar beginnen we?"],
+        sv: ["Trevligt att träffas.", "Var börjar vi?"],
+        ru: ["Приятно познакомиться.", "С чего начнём?"],
+        zh: ["很高兴认识你。", "我们从哪里开始？"],
+        ja: ["はじめまして。", "どこから始めましょうか？"],
+        ko: ["만나서 반가워요.", "어디서 시작할까요?"],
+        ar: ["سعيد بلقائك.", "من أين نبدأ؟"],
+        hi: ["आपसे मिलकर खुशी हुई।", "हम कहाँ से शुरू करें?"]
+      };
+      function localePair() {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        var i, tag, key;
+        for (i = 0; i < langs.length; i++) {
+          tag = String(langs[i] || "en").toLowerCase();
+          key = tag.split("-")[0];
+          if (say[key]) return say[key];
+        }
+        return say.en;
+      }
+      function typeText(el, text, done) {
+        if (!el) { if (done) done(); return; }
+        if (reduce) {
+          el.textContent = text;
+          if (done) done();
+          return;
+        }
+        el.textContent = "";
+        var i = 0;
+        function tick() {
+          if (i >= text.length) { if (done) done(); return; }
+          el.textContent += text.charAt(i);
+          i += 1;
+          setTimeout(tick, 70);
+        }
+        tick();
+      }
+      function greetFromCookie() {
+        if (greeted || !title) return;
+        greeted = true;
+        var pair = localePair();
+        typeText(title, pair[0], function () {
+          setTimeout(function () {
+            typeText(title, pair[1]);
+          }, 2800);
+        });
+      }
       function hasCookie() {
         return document.cookie.split(";").some(function (c) {
           return c.trim().indexOf("sr_cookie=1") === 0;
@@ -409,6 +470,7 @@
         last = i;
         return lines[i];
       }
+      typeText(title, "Hello,");
       if (hasCookie()) {
         btn.dataset.taken = "1";
         btn.textContent = "Yay! You got a cookie 🍪";
@@ -419,9 +481,11 @@
           btn.dataset.taken = "1";
           setCookie();
           nom("Yay! You got a cookie 🍪");
+          greetFromCookie();
           return;
         }
         nom(randomLine());
+        greetFromCookie();
       });
     })();
   </script>
