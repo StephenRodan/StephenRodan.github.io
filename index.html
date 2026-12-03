@@ -49,18 +49,18 @@
     }
     .hero-copy {
       position: relative; z-index: 1;
-      padding: var(--pad) var(--pad) 3.4rem; color: #f4efe6; max-width: min(42rem, 92vw);
+      padding: var(--pad) var(--pad) 3.4rem; color: #f4efe6; width: 100%;
     }
     h1 {
       font-family: Fraunces, serif; font-weight: 300;
       font-size: clamp(2.2rem, 1.1rem + 4.6vw, 4.8rem); line-height: 1.02; margin: 0 0 .55rem;
     }
     .hero-title {
-      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-      font-weight: 400;
-      letter-spacing: .04em;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
     }
-    .hero-copy p { margin: 0; font-weight: 300; opacity: .92; font-size: clamp(1rem, 0.75rem + 0.85vw, 1.35rem); }
+    .hero-copy p { margin: 0; font-weight: 300; opacity: .92; font-size: clamp(1rem, 0.75rem + 0.85vw, 1.35rem); max-width: min(42rem, 92vw); }
     .cookie-btn {
       position: relative; z-index: 1;
       margin-top: 1rem;
@@ -416,19 +416,34 @@
         }
         return say.en;
       }
+      function fitTitle() {
+        if (!title || !title.textContent) return;
+        var maxW = title.parentElement.clientWidth;
+        if (!maxW) return;
+        var lo = 8, hi = Math.min(maxW, window.innerHeight * 0.42), n, mid;
+        for (n = 0; n < 20; n++) {
+          mid = (lo + hi) / 2;
+          title.style.fontSize = mid + "px";
+          if (title.scrollWidth <= maxW) lo = mid;
+          else hi = mid;
+        }
+        title.style.fontSize = lo + "px";
+      }
       function typeText(el, text, done) {
         if (!el) { if (done) done(); return; }
         if (reduce) {
           el.textContent = text;
+          fitTitle();
           if (done) done();
           return;
         }
         el.textContent = "";
         var i = 0;
         function tick() {
-          if (i >= text.length) { if (done) done(); return; }
+          if (i >= text.length) { fitTitle(); if (done) done(); return; }
           el.textContent += text.charAt(i);
           i += 1;
+          fitTitle();
           setTimeout(tick, 70);
         }
         tick();
@@ -471,6 +486,7 @@
         return lines[i];
       }
       typeText(title, "Hello,");
+      window.addEventListener("resize", fitTitle);
       if (hasCookie()) {
         btn.dataset.taken = "1";
         btn.textContent = "Yay! You got a cookie 🍪";
