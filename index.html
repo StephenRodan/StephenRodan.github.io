@@ -16,11 +16,18 @@
     }
     * { box-sizing: border-box; }
     html { font-size: clamp(15px, 0.55rem + 1.05vw, 22px); }
-    html, body { margin: 0; }
+    html, body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+    }
     body {
       font-family: Outfit, system-ui, sans-serif;
       background: var(--bg); color: var(--ink); text-wrap: pretty;
       font-size: 1rem;
+      width: 100%;
+      touch-action: pan-y;
     }
     a { color: inherit; }
     img { max-width: 100%; display: block; }
@@ -57,6 +64,11 @@
     }
     .hero-title {
       width: 100%;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+    .hero-title.is-hello {
       white-space: nowrap;
       overflow: hidden;
     }
@@ -424,6 +436,12 @@
         if (!title || !title.textContent) return;
         var maxW = title.parentElement.clientWidth;
         if (!maxW) return;
+        var hello = title.textContent === "Hello,";
+        title.classList.toggle("is-hello", hello);
+        if (!hello) {
+          title.style.fontSize = "";
+          return;
+        }
         var lo = 8, hi, n, mid, cap;
         cap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 4.8;
         hi = Math.min(cap, maxW);
