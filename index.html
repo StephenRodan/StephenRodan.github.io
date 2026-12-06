@@ -432,6 +432,7 @@
         }
         return say.en;
       }
+      var helloSize = "";
       function fitTitle() {
         if (!title || !title.textContent) return;
         var maxW = title.parentElement.clientWidth;
@@ -439,7 +440,7 @@
         var hello = title.textContent === "Hello,";
         title.classList.toggle("is-hello", hello);
         if (!hello) {
-          title.style.fontSize = "";
+          title.style.fontSize = helloSize || "";
           return;
         }
         var lo = 8, hi, n, mid, cap;
@@ -451,7 +452,8 @@
           if (title.scrollWidth <= maxW) lo = mid;
           else hi = mid;
         }
-        title.style.fontSize = lo + "px";
+        helloSize = lo + "px";
+        title.style.fontSize = helloSize;
       }
       function typeText(el, text, done) {
         if (!el) { if (done) done(); return; }
